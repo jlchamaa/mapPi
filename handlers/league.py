@@ -14,6 +14,10 @@ class League(Handler, ABC):
     def league_name(self):
         raise NotImplementedError
 
+    @abstractmethod
+    def update(self):
+        raise NotImplementedError
+
     def _is_scoreboard_event(self, obj):
         return (
             obj.get("topic") == self.sb_topic
@@ -48,9 +52,6 @@ class League(Handler, ABC):
                 self.topics.add(game_id)
                 gt_topic = f"/{self.league_name}/gametracker/{game_id}/ts"
                 await self.subscribe_topic(ws, gt_topic)
-
-    async def update(self, obj, ws):
-        await self.unsubscribe_topic(ws, f"/{self.league_name}/scoreboard")
 
     async def subscribe_topic(self, ws, topic):
         req = {"cmd": "subscribe", "topics": [topic]}

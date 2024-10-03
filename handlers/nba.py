@@ -9,6 +9,9 @@ class NBALeague(League):
     def league_name(self):
         return "nba"
 
+    async def update(self, obj, ws):
+        await self.unsubscribe_topic(ws, f"/{self.league_name}/scoreboard")
+
 
 class NBAScore(Score):
     @property

@@ -9,6 +9,11 @@ class NFLLeague(League):
     def league_name(self):
         return "nfl"
 
+    async def update(self, obj, ws):
+        # NFL game list changes throughout the day, so the
+        # default update action of unsubscribing is bad.
+        # keep looking for active games instead
+        await self.set_state(obj, ws)
 
 class NFLScore(Score):
     @property
